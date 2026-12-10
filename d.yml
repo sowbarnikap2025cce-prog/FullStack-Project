@@ -1,5 +1,5 @@
 
-name: FullStack Project CI
+name: React Express CI
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,14 +20,18 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install Frontend
-        working-directory: ./frontend
+      - name: Install frontend dependencies
+        working-directory: ./chatbot
         run: npm ci
 
-      - name: Build Frontend
-        working-directory: ./frontend
+      - name: Build frontend
+        working-directory: ./chatbot
         run: npm run build
 
-      - name: Install Backend
-        working-directory: ./backend
+      - name: Install backend dependencies
+        working-directory: ./ExpressAPI
         run: npm ci
+
+      - name: Run backend tests
+        working-directory: ./ExpressAPI
+        run: npm test
