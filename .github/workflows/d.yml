@@ -1,5 +1,5 @@
 
-name: React Express CI
+name: Fix Github actions npm ci paths
 
 on:
   push:
