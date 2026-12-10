@@ -1,5 +1,5 @@
 
-name: Fix Github actions npm ci paths
+name: Fix GitHub Actions npm ci paths
 
 on:
   push:
