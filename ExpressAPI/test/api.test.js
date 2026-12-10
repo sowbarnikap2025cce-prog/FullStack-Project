@@ -59,7 +59,7 @@ describe("User Management API Testing", () => {
         const response = await request(app).get("/users/1");
 
         expect(response.statusCode).toBe(200);
-        expect(response.body.name).toBe("Jayaruba");
+        expect(response.body.name).toBe("Sowbarnika");
     });
 
     test("GET - Should return 404 for missing user", async () => {
